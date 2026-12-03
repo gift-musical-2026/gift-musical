@@ -1,5 +1,12 @@
 // ============================================================
-// 每一頁 PowerPoint 對應的手機畫面（由簡報文字自動產生，可以直接修改）
+// 每一張投影片對應的手機畫面（可以直接修改）
+//
+// 左邊的數字是 PowerPoint 給每張投影片的「固定編號」(SlideID)，
+// 調換順序、在中間插入新投影片都不會改變，所以不用跟著改。
+// 後面的「// 第 N 頁」只是方便閱讀的備註（產生這個檔案時的頁碼），之後可能會跑掉，沒關係。
+// 簡報裡沒有列在這裡的投影片（例如新加的），手機會沿用前一頁的畫面。
+// 不知道某張投影片的編號？放映到那一頁時，大螢幕 screen.html 下方會顯示「編號 #xxx」。
+//
 // type 說明：
 //   welcome     歡迎頁
 //   chapter     章節標題（大字）
@@ -11,77 +18,77 @@
 //   same        沿用上一頁的手機畫面（影片頁、空白頁）
 // ============================================================
 export const SLIDES = {
-  1: { type: "welcome" },
-  2: { type: "info", title: "天父的孩子", lines: ["弦樂四重奏：賴彥蒼、張祐豪、林修竹、趙沐恩", "獨唱：高瑞隆"] },
-  3: { type: "lyrics", lines: ["永遠你是我的孩子", "永遠不變我愛你", "我差聖靈翩然降臨", "如馴鴿平安落在你心"] },
-  4: { type: "same" },
-  5: { type: "chapter", title: "純真的盼望" },
-  6: { type: "same" },
-  7: { type: "interactive", scene: "interactive1" },
-  8: { type: "same" },
-  9: { type: "info", title: "星際大戰組曲", lines: ["管樂重奏：高豐生 葉庭聿 黃冠育 徐筱筑 傅麗珠 何玉文 陳人維 張家敖"] },
-  10: { type: "text", lines: ["小時候，快樂好簡單一個盒子就是全世界", "那是我們期待的起點也是愛最初的模樣"] },
-  11: { type: "chapter", title: "感恩的心" },
-  12: { type: "same" },
-  13: { type: "info", title: "For the Beauty of the Earth", lines: ["大提琴：賴彥蒼 黃家達 黃柔蓁 湯孟霏 盧義宸", "鋼琴：蘇慧雯"] },
-  14: { type: "lyrics", lines: ["For the beauty of the earth", "只為世間的美景", "For the beauty of the skies", "只為亮麗的天空", "For the love which from our birth", "只為我們生在慈愛中", "Over and around us lies", "上下四周無盡環繞", "Lord of all, to Thee, we raise", "萬物的主，我們頌揚祢", "This, our grateful hymn of praise", "獻上這首讚美詩篇", "For the beauty of each hour", "只為燦爛的光陰", "Of the day and of the night", "無論白晝與黑夜", "Hill and vale and tree and flower", "山谷丘陵、林木花草", "Sun and moon and stars of light", "和日月星辰的光芒", "Lord of all, to Thee, we raise", "萬物的主，我們頌揚祢", "This, our grateful hymn of praise", "獻上這首讚美詩篇"] },
-  15: { type: "info", title: "For the Beauty of the Earth", lines: ["大提琴：賴彥蒼 黃家達 黃柔蓁 湯孟霏 盧義宸", "鋼琴：蘇慧雯"] },
-  16: { type: "note", title: "天父的筆記", lines: ["你看見我為你預備的這一切了嗎？", "當你閉上眼睛、", "抱著感恩的心對我微笑，", "這世界最美麗的風景，", "就在你的心裡。"] },
-  17: { type: "chapter", title: "喧囂的青春年代" },
-  18: { type: "same" },
-  19: { type: "interactive", scene: "interactive2" },
-  20: { type: "note", title: "天父的感嘆", lines: ["你走進了熱鬧又喧囂的青春時代。", "你的期待變大了，", "開始追逐掌聲、認同與瘋狂。"] },
-  21: { type: "text", lines: ["忙忙忙，聖誕樹下的禮物已經滿足不了我，", "我還想要更多，還想要更多的掌聲，", "還想要更多的成功，這就是我追求的…."] },
-  22: { type: "info", title: "All I Want for Christmas Is You", lines: ["管樂重奏：高豐生 葉庭聿 黃冠育 徐筱筑 傅麗珠 何玉文 陳人維 張家敖"] },
-  23: { type: "note", title: "天父的筆記", lines: ["為了一張搖滾演唱會的門票，", "你徹夜排隊", "為了一份能證明自己的精美履歷，", "你燃燒黑夜", "你在尖叫中尋找自己的名字，", "想知道自己到底屬於誰…", "你累了嗎?"] },
-  24: { type: "chapter", title: "心的失落" },
-  25: { type: "same" },
-  26: { type: "info", title: "Vocalise 無言歌", lines: ["Rachmaninov", "大提琴：賴彥蒼", "鋼琴：蘇慧雯"] },
-  27: { type: "note", title: "天父的筆記", lines: ["我看到你心裡那份", "揮之不去的空虛", "我好想給你一份", "填滿寂寞的禮物…"] },
-  28: { type: "chapter", title: "愛的港灣" },
-  29: { type: "same" },
-  30: { type: "info", title: "Dance of the Woods", lines: ["長笛二重奏：李凱金 林佩穎", "鋼琴：郭銘茜"] },
-  31: { type: "text", lines: ["請找到藏在椅子下", "屬於你的禮物"] },
-  32: { type: "note", title: "天父的筆記", lines: ["在你還沒向世界證明自己之前，", "你早就是被愛的奇蹟。", "你是父母懷中揉碎星辰的寶貝，", "是別人生命裡不期而遇的貴客。", "你不用費力去抓禮物 ──", "因為，你本身就是最珍貴的禮物。"] },
-  33: { type: "chapter", title: "你就是禮物" },
-  34: { type: "same" },
-  35: { type: "info", title: "禮物", lines: ["曲世璿 王國陞 張咏懷"] },
-  36: { type: "lyrics", lines: ["記得嗎 小時候", "曾夢想 去太空", "好多的期待 不怕受傷害", "想要快樂 很簡單"] },
-  37: { type: "lyrics", lines: ["記得嗎 小時候", "玩具輕輕 在手中", "微笑的燦爛 開心的片段 無憂無慮的自在"] },
-  38: { type: "lyrics", lines: ["時間不停的走", "掌聲與追求", "換不來真摯的笑容"] },
-  39: { type: "lyrics", lines: ["世界規則的流", "只順應其中", "你呢 期待什麼"] },
-  40: { type: "lyrics", lines: ["送給你這一份美好禮物 擁有的 比誰都幸福", "停下來看一看 最珍貴的 是那獨一無二的自己"] },
-  41: { type: "lyrics", lines: ["送給你這一份美好禮物 擁有的 比誰都幸福", "停下來看一看 最珍貴的 是那獨一無二的自己"] },
-  42: { type: "lyrics", lines: ["記得嗎 小時候", "玩具輕輕 在手中", "微笑的燦爛 開心的片段 無憂無慮的自在"] },
-  43: { type: "lyrics", lines: ["時間不停的走", "掌聲與追求", "換不來真摯的笑容"] },
-  44: { type: "lyrics", lines: ["世界規則的流", "只順應其中", "你呢 期待什麼"] },
-  45: { type: "lyrics", lines: ["送給你這一份美好禮物 擁有的 比誰都幸福", "停下來看一看 最珍貴的 是那獨一無二的自己"] },
-  46: { type: "lyrics", lines: ["暴雨後總會迎來天晴", "請記得 你是如此美麗", "不要忘記 還有人深愛著你至始至終都沒遺棄"] },
-  47: { type: "lyrics", lines: ["其實祢是那最美好的", "在我的生命裡從不缺席", "祢的存在 不是應該", "而是無可取代"] },
-  48: { type: "chapter", title: "永恆的禮物" },
-  49: { type: "same" },
-  50: { type: "info", title: "萬有光明真美好", lines: ["北門聖教會詩班"] },
-  51: { type: "lyrics", lines: ["看美麗花朵開放 聽小鳥兒歌唱", "神使花色艷芳香 使鳥生翼飛翔", "宇宙萬物真美好 生命不論大小", "充滿智慧與奇妙 全是父神所造"] },
-  52: { type: "lyrics", lines: ["看遠處高聳青山 溪流環繞漣漪", "日落和燦爛朝陽 發光照亮在天", "宇宙萬物真美好 生命不論大小", "充滿智慧與奇妙 全是父神所造"] },
-  53: { type: "lyrics", lines: ["嚴冬寒風來吹襲 炎熱夏日高照", "園中美麗的花朵 都是父神所造", "宇宙萬物真美好 生命不論大小", "充滿智慧與奇妙 全是父神所造"] },
-  54: { type: "lyrics", lines: ["祂賜我眼能看見 賜我口去傳說", "祂能力浩大無限 祂所造何其多", "宇宙萬物真美好 生命不論大小", "充滿智慧與奇妙 全是父神所造"] },
-  55: { type: "note", title: "天父的筆記", lines: ["你一生都在期待禮物", "你找了一輩子的包裹", "可以不用再找了", "因為在很久很久以前", "我就已經把 『我自己』 當作禮物", "放進了你的生命旅途"] },
-  56: { type: "info", title: "安睡中的主", lines: ["北門聖教會詩班"] },
-  57: { type: "lyrics", lines: ["Born upon this midnight clear,", "sleeping Adonai", "降生在寧靜夜裡 安睡中的主", "Calm the waves, then calm my fears,", "sleeping Adonai", "平靜我風浪憂慮 安睡中的主"] },
-  58: { type: "lyrics", lines: ["Mild you lay your glory by,", "born that man no more may die", "謙卑放下天尊榮 降世救人免沉淪", "Maker of the earth and sky,", "sleeping Adonai sleeping Adonai", "天和地創造的主 安睡中的主 安睡中的主"] },
-  59: { type: "lyrics", lines: ["Cast out sin and enterin,", "sleeping Adonai", "進入我心除罪污 安睡中的主", "Cleanse the leoer,cleanse my sin,", "sleeping Adonai", "潔淨痲瘋除我罪 安睡中的主"] },
-  60: { type: "lyrics", lines: ["Rule the world with truth and grace,", "savior of this fallen race", "藉真理恩治萬族 墮落世人的救主", "In our hearts you'll find a place,", "sleeping Adonai sleeping Adonai", "在我心有祢居處 安睡中的主 安睡中的主"] },
-  61: { type: "lyrics", lines: ["Halelujah Haleluja Haleluja Adonai", "哈利路亞 哈利路亞 哈利路亞 我的主", "At your manger, I will praise you, Adonai", "在馬槽前我讚美祢 我的主 我的主"] },
-  62: { type: "lyrics", lines: ["Crowned by light of Christmas star,", "sleeping Adonai", "聖誕星光為華冠 安睡中的主", "Heal the lame then heal my heart,", "sleeping Adonai", "醫瘸腿治我心傷 安睡中的主"] },
-  63: { type: "lyrics", lines: ["Hail the heaven born prince of peace,", "hail the son of righteousness", "頌讚天賜和平王 公義聖子當頌揚", "All the earth will one day bless,", "sleeping Adonai sleeping Adonai", "有一日全地頌讚 安睡中的主 安睡中的主"] },
-  64: { type: "lyrics", lines: ["Halelujah Haleluja Haleluja Adonai", "哈利路亞 哈利路亞 哈利路亞 我的主", "At your manger, I will praise you, Adonai", "在馬槽前我讚美祢 我的主 我的主"] },
-  65: { type: "lyrics", lines: ["So reat your head on borrowed hay,", "sleeping Adonai", "在乾草堆靜靜安歇 安睡中的主", "Light the world then light my way,", "sleeping Adonai sleeping Adonai", "照我路光照世界 安睡中的主 安睡中的主"] },
-  66: { type: "text", lines: ["這份降生的恩典，", "今夜點亮了漫長的黑夜。", "孩子，把重擔放下吧，", "願這份不變的愛擁抱你，", "今夜，是屬於你的平安夜。"] },
-  67: { type: "info", title: "平安夜", lines: ["北門聖教會棒鐘"] },
-  68: { type: "lyrics", lines: ["平安夜 聖善夜 萬暗中 光華射", "照著聖母也照著聖嬰", "多少慈祥也多少天真", "靜享天賜安眠 靜享天賜安眠"] },
-  69: { type: "interactive", scene: "interactive3" },
-  70: { type: "chapter", title: "回家吧! 天父的珍珠" },
-  71: { type: "same" },
-  72: { type: "lyrics", lines: ["永遠我是祢的孩子", "永遠不變我愛祢", "懇求聖靈翩然降臨", "如馴鴿平安落在我心"] },
-  73: { type: "chapter", title: "你就是最珍貴的禮物" },
+  256: { type: "welcome" },  // 第 1 頁
+  257: { type: "info", title: "天父的孩子", lines: ["弦樂四重奏：賴彥蒼、張祐豪、林修竹、趙沐恩","獨唱：高瑞隆"] },  // 第 2 頁
+  258: { type: "lyrics", lines: ["永遠你是我的孩子","永遠不變我愛你","我差聖靈翩然降臨","如馴鴿平安落在你心"] },  // 第 3 頁
+  293: { type: "same" },  // 第 4 頁
+  259: { type: "chapter", title: "純真的盼望" },  // 第 5 頁
+  294: { type: "same" },  // 第 6 頁
+  296: { type: "interactive", scene: "interactive1" },  // 第 7 頁
+  295: { type: "same" },  // 第 8 頁
+  260: { type: "info", title: "星際大戰組曲", lines: ["管樂重奏：高豐生 葉庭聿 黃冠育 徐筱筑 傅麗珠 何玉文 陳人維 張家敖"] },  // 第 9 頁
+  261: { type: "text", lines: ["小時候，快樂好簡單一個盒子就是全世界","那是我們期待的起點也是愛最初的模樣"] },  // 第 10 頁
+  263: { type: "chapter", title: "感恩的心" },  // 第 11 頁
+  297: { type: "same" },  // 第 12 頁
+  262: { type: "info", title: "For the Beauty of the Earth", lines: ["大提琴：賴彥蒼 黃家達 黃柔蓁 湯孟霏 盧義宸","鋼琴：蘇慧雯"] },  // 第 13 頁
+  265: { type: "lyrics", lines: ["For the beauty of the earth","只為世間的美景","For the beauty of the skies","只為亮麗的天空","For the love which from our birth","只為我們生在慈愛中","Over and around us lies","上下四周無盡環繞","Lord of all, to Thee, we raise","萬物的主，我們頌揚祢","This, our grateful hymn of praise","獻上這首讚美詩篇","For the beauty of each hour","只為燦爛的光陰","Of the day and of the night","無論白晝與黑夜","Hill and vale and tree and flower","山谷丘陵、林木花草","Sun and moon and stars of light","和日月星辰的光芒","Lord of all, to Thee, we raise","萬物的主，我們頌揚祢","This, our grateful hymn of praise","獻上這首讚美詩篇"] },  // 第 14 頁
+  298: { type: "info", title: "For the Beauty of the Earth", lines: ["大提琴：賴彥蒼 黃家達 黃柔蓁 湯孟霏 盧義宸","鋼琴：蘇慧雯"] },  // 第 15 頁
+  264: { type: "note", title: "天父的筆記", lines: ["你看見我為你預備的這一切了嗎？","當你閉上眼睛、","抱著感恩的心對我微笑，","這世界最美麗的風景，","就在你的心裡。"] },  // 第 16 頁
+  266: { type: "chapter", title: "喧囂的青春年代" },  // 第 17 頁
+  299: { type: "same" },  // 第 18 頁
+  300: { type: "interactive", scene: "interactive2" },  // 第 19 頁
+  267: { type: "note", title: "天父的感嘆", lines: ["你走進了熱鬧又喧囂的青春時代。","你的期待變大了，","開始追逐掌聲、認同與瘋狂。"] },  // 第 20 頁
+  268: { type: "text", lines: ["忙忙忙，聖誕樹下的禮物已經滿足不了我，","我還想要更多，還想要更多的掌聲，","還想要更多的成功，這就是我追求的…."] },  // 第 21 頁
+  269: { type: "info", title: "All I Want for Christmas Is You", lines: ["管樂重奏：高豐生 葉庭聿 黃冠育 徐筱筑 傅麗珠 何玉文 陳人維 張家敖"] },  // 第 22 頁
+  271: { type: "note", title: "天父的筆記", lines: ["為了一張搖滾演唱會的門票，","你徹夜排隊","為了一份能證明自己的精美履歷，","你燃燒黑夜","你在尖叫中尋找自己的名字，","想知道自己到底屬於誰…","你累了嗎?"] },  // 第 23 頁
+  270: { type: "chapter", title: "心的失落" },  // 第 24 頁
+  301: { type: "same" },  // 第 25 頁
+  272: { type: "info", title: "Vocalise 無言歌", lines: ["Rachmaninov","大提琴：賴彥蒼","鋼琴：蘇慧雯"] },  // 第 26 頁
+  302: { type: "note", title: "天父的筆記", lines: ["我看到你心裡那份","揮之不去的空虛","我好想給你一份","填滿寂寞的禮物…"] },  // 第 27 頁
+  274: { type: "chapter", title: "愛的港灣" },  // 第 28 頁
+  304: { type: "same" },  // 第 29 頁
+  275: { type: "info", title: "Dance of the Woods", lines: ["長笛二重奏：李凱金 林佩穎","鋼琴：郭銘茜"] },  // 第 30 頁
+  276: { type: "text", lines: ["請找到藏在椅子下","屬於你的禮物"] },  // 第 31 頁
+  278: { type: "note", title: "天父的筆記", lines: ["在你還沒向世界證明自己之前，","你早就是被愛的奇蹟。","你是父母懷中揉碎星辰的寶貝，","是別人生命裡不期而遇的貴客。","你不用費力去抓禮物 ──","因為，你本身就是最珍貴的禮物。"] },  // 第 32 頁
+  277: { type: "chapter", title: "你就是禮物" },  // 第 33 頁
+  303: { type: "same" },  // 第 34 頁
+  279: { type: "info", title: "禮物", lines: ["曲世璿 王國陞 張咏懷"] },  // 第 35 頁
+  280: { type: "lyrics", lines: ["記得嗎 小時候","曾夢想 去太空","好多的期待 不怕受傷害","想要快樂 很簡單"] },  // 第 36 頁
+  305: { type: "lyrics", lines: ["記得嗎 小時候","玩具輕輕 在手中","微笑的燦爛 開心的片段 無憂無慮的自在"] },  // 第 37 頁
+  306: { type: "lyrics", lines: ["時間不停的走","掌聲與追求","換不來真摯的笑容"] },  // 第 38 頁
+  307: { type: "lyrics", lines: ["世界規則的流","只順應其中","你呢 期待什麼"] },  // 第 39 頁
+  308: { type: "lyrics", lines: ["送給你這一份美好禮物 擁有的 比誰都幸福","停下來看一看 最珍貴的 是那獨一無二的自己"] },  // 第 40 頁
+  309: { type: "lyrics", lines: ["送給你這一份美好禮物 擁有的 比誰都幸福","停下來看一看 最珍貴的 是那獨一無二的自己"] },  // 第 41 頁
+  310: { type: "lyrics", lines: ["記得嗎 小時候","玩具輕輕 在手中","微笑的燦爛 開心的片段 無憂無慮的自在"] },  // 第 42 頁
+  311: { type: "lyrics", lines: ["時間不停的走","掌聲與追求","換不來真摯的笑容"] },  // 第 43 頁
+  312: { type: "lyrics", lines: ["世界規則的流","只順應其中","你呢 期待什麼"] },  // 第 44 頁
+  313: { type: "lyrics", lines: ["送給你這一份美好禮物 擁有的 比誰都幸福","停下來看一看 最珍貴的 是那獨一無二的自己"] },  // 第 45 頁
+  314: { type: "lyrics", lines: ["暴雨後總會迎來天晴","請記得 你是如此美麗","不要忘記 還有人深愛著你至始至終都沒遺棄"] },  // 第 46 頁
+  315: { type: "lyrics", lines: ["其實祢是那最美好的","在我的生命裡從不缺席","祢的存在 不是應該","而是無可取代"] },  // 第 47 頁
+  316: { type: "chapter", title: "永恆的禮物" },  // 第 48 頁
+  317: { type: "same" },  // 第 49 頁
+  281: { type: "info", title: "萬有光明真美好", lines: ["北門聖教會詩班"] },  // 第 50 頁
+  282: { type: "lyrics", lines: ["看美麗花朵開放 聽小鳥兒歌唱","神使花色艷芳香 使鳥生翼飛翔","宇宙萬物真美好 生命不論大小","充滿智慧與奇妙 全是父神所造"] },  // 第 51 頁
+  318: { type: "lyrics", lines: ["看遠處高聳青山 溪流環繞漣漪","日落和燦爛朝陽 發光照亮在天","宇宙萬物真美好 生命不論大小","充滿智慧與奇妙 全是父神所造"] },  // 第 52 頁
+  319: { type: "lyrics", lines: ["嚴冬寒風來吹襲 炎熱夏日高照","園中美麗的花朵 都是父神所造","宇宙萬物真美好 生命不論大小","充滿智慧與奇妙 全是父神所造"] },  // 第 53 頁
+  320: { type: "lyrics", lines: ["祂賜我眼能看見 賜我口去傳說","祂能力浩大無限 祂所造何其多","宇宙萬物真美好 生命不論大小","充滿智慧與奇妙 全是父神所造"] },  // 第 54 頁
+  321: { type: "note", title: "天父的筆記", lines: ["你一生都在期待禮物","你找了一輩子的包裹","可以不用再找了","因為在很久很久以前","我就已經把 『我自己』 當作禮物","放進了你的生命旅途"] },  // 第 55 頁
+  284: { type: "info", title: "安睡中的主", lines: ["北門聖教會詩班"] },  // 第 56 頁
+  285: { type: "lyrics", lines: ["Born upon this midnight clear,","sleeping Adonai","降生在寧靜夜裡 安睡中的主","Calm the waves, then calm my fears,","sleeping Adonai","平靜我風浪憂慮 安睡中的主"] },  // 第 57 頁
+  322: { type: "lyrics", lines: ["Mild you lay your glory by,","born that man no more may die","謙卑放下天尊榮 降世救人免沉淪","Maker of the earth and sky,","sleeping Adonai sleeping Adonai","天和地創造的主 安睡中的主 安睡中的主"] },  // 第 58 頁
+  323: { type: "lyrics", lines: ["Cast out sin and enterin,","sleeping Adonai","進入我心除罪污 安睡中的主","Cleanse the leoer,cleanse my sin,","sleeping Adonai","潔淨痲瘋除我罪 安睡中的主"] },  // 第 59 頁
+  324: { type: "lyrics", lines: ["Rule the world with truth and grace,","savior of this fallen race","藉真理恩治萬族 墮落世人的救主","In our hearts you'll find a place,","sleeping Adonai sleeping Adonai","在我心有祢居處 安睡中的主 安睡中的主"] },  // 第 60 頁
+  325: { type: "lyrics", lines: ["Halelujah Haleluja Haleluja Adonai","哈利路亞 哈利路亞 哈利路亞 我的主","At your manger, I will praise you, Adonai","在馬槽前我讚美祢 我的主 我的主"] },  // 第 61 頁
+  326: { type: "lyrics", lines: ["Crowned by light of Christmas star,","sleeping Adonai","聖誕星光為華冠 安睡中的主","Heal the lame then heal my heart,","sleeping Adonai","醫瘸腿治我心傷 安睡中的主"] },  // 第 62 頁
+  327: { type: "lyrics", lines: ["Hail the heaven born prince of peace,","hail the son of righteousness","頌讚天賜和平王 公義聖子當頌揚","All the earth will one day bless,","sleeping Adonai sleeping Adonai","有一日全地頌讚 安睡中的主 安睡中的主"] },  // 第 63 頁
+  329: { type: "lyrics", lines: ["Halelujah Haleluja Haleluja Adonai","哈利路亞 哈利路亞 哈利路亞 我的主","At your manger, I will praise you, Adonai","在馬槽前我讚美祢 我的主 我的主"] },  // 第 64 頁
+  328: { type: "lyrics", lines: ["So reat your head on borrowed hay,","sleeping Adonai","在乾草堆靜靜安歇 安睡中的主","Light the world then light my way,","sleeping Adonai sleeping Adonai","照我路光照世界 安睡中的主 安睡中的主"] },  // 第 65 頁
+  286: { type: "text", lines: ["這份降生的恩典，","今夜點亮了漫長的黑夜。","孩子，把重擔放下吧，","願這份不變的愛擁抱你，","今夜，是屬於你的平安夜。"] },  // 第 66 頁
+  287: { type: "info", title: "平安夜", lines: ["北門聖教會棒鐘"] },  // 第 67 頁
+  288: { type: "lyrics", lines: ["平安夜 聖善夜 萬暗中 光華射","照著聖母也照著聖嬰","多少慈祥也多少天真","靜享天賜安眠 靜享天賜安眠"] },  // 第 68 頁
+  330: { type: "interactive", scene: "interactive3" },  // 第 69 頁
+  289: { type: "chapter", title: "回家吧! 天父的珍珠" },  // 第 70 頁
+  331: { type: "same" },  // 第 71 頁
+  291: { type: "lyrics", lines: ["永遠我是祢的孩子","永遠不變我愛祢","懇求聖靈翩然降臨","如馴鴿平安落在我心"] },  // 第 72 頁
+  332: { type: "chapter", title: "你就是最珍貴的禮物" },  // 第 73 頁
 };

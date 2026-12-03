@@ -79,10 +79,13 @@
 
     const db = getDatabase(initializeApp(firebaseConfig));
 
-    // 往前找到第一個不是 "same" 的頁面內容
-    function resolveSlide(n) {
-        for (let i = n; i >= 1; i--) {
-            const s = SLIDES[i];
+    // st.ids = [目前投影片編號, 前一張, 前兩張, ...]（由 ppt-sync.ps1 依照當下簡報順序送出）
+    // 從目前這張往前找，第一個有設定、而且不是 "same" 的內容就是要顯示的畫面
+    function resolveState(st) {
+        let ids = st.ids || (st.slideId != null ? [st.slideId] : []);
+        if (!Array.isArray(ids)) ids = Object.values(ids);
+        for (const id of ids) {
+            const s = SLIDES[id];
             if (s && s.type !== 'same') return s;
         }
         return { type: 'welcome' };
@@ -139,7 +142,7 @@
     onValue(ref(db, ROOT + '/state'), snap => {
         const st = snap.val() || {};
         if (st.scene && st.scene !== 'auto') { showPage(st.scene, 'scene:' + st.scene); return; }
-        const s = resolveSlide(st.slide || 1);
+        const s = resolveState(st);
         if (s.type === 'interactive') { showPage(s.scene, 'scene:' + s.scene); return; }
         if (s.type === 'welcome') { showPage('welcome', 'welcome'); return; }
         const key = 'slide:' + JSON.stringify(s);

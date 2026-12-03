@@ -75,14 +75,19 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { firebaseConfig, ROOT } from "./firebase-config.js";
-    import { SLIDES } from "./slides-content.js";
+    import { SLIDES, ORIGINAL_ORDER } from "./slides-content.js";
 
     const db = getDatabase(initializeApp(firebaseConfig));
 
     // st.ids = [目前投影片編號, 前一張, 前兩張, ...]（由 ppt-sync.ps1 依照當下簡報順序送出）
     // 從目前這張往前找，第一個有設定、而且不是 "same" 的內容就是要顯示的畫面
     function resolveState(st) {
-        let ids = st.ids || (st.slideId != null ? [st.slideId] : []);
+        let ids = st.ids || (st.slideId != null ? [st.slideId] : null);
+        if (!ids && st.slide) {
+            // 舊版 ppt-sync.ps1 只送頁碼：用原本的投影片順序換算成編號
+            ids = ORIGINAL_ORDER.slice(0, st.slide).reverse();
+        }
+        ids = ids || [];
         if (!Array.isArray(ids)) ids = Object.values(ids);
         for (const id of ids) {
             const s = SLIDES[id];

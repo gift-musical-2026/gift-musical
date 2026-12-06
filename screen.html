@@ -112,7 +112,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue, set, remove, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { firebaseConfig, ROOT } from "./firebase-config.js";
-    import { SLIDES, ORIGINAL_ORDER } from "./slides-content.js";
+    import { SLIDES } from "./slides-content.js";
 
     const db = getDatabase(initializeApp(firebaseConfig));
 
@@ -143,12 +143,8 @@
     // st.ids = [目前投影片編號, 前一張, 前兩張, ...]（由 ppt-sync.ps1 依照當下簡報順序送出）
     // 從目前這張往前找，第一個有設定、而且不是 "same" 的內容就是要顯示的畫面
     function resolveState(st) {
-        let ids = st.ids || (st.slideId != null ? [st.slideId] : null);
-        if (!ids && st.slide) {
-            // 舊版 ppt-sync.ps1 只送頁碼：用原本的投影片順序換算成編號
-            ids = ORIGINAL_ORDER.slice(0, st.slide).reverse();
-        }
-        ids = ids || [];
+        // 只用投影片固定編號，不使用頁碼
+        let ids = st.ids || (st.slideId != null ? [st.slideId] : []);
         if (!Array.isArray(ids)) ids = Object.values(ids);
         for (const id of ids) {
             const s = SLIDES[id];
@@ -157,7 +153,7 @@
         return { type: 'welcome' };
     }
 
-    // scene：'auto' 跟著簡報頁碼（由 ppt-sync.ps1 寫入）；其他值為手動指定
+    // scene：'auto' 跟著簡報，依投影片固定編號（由 ppt-sync.ps1 寫入）；其他值為手動指定
     function renderState(st) {
         const scene = st.scene || 'auto';
         let page = scene;
@@ -165,7 +161,7 @@
             const s = resolveState(st);
             page = s.type === 'interactive' ? s.scene : 'welcome';
         }
-        document.getElementById('slide-indicator').innerText = st.slide ? '簡報第 ' + st.slide + ' 頁' + (st.slideId != null ? '（編號 #' + st.slideId + '）' : '') : '';
+        document.getElementById('slide-indicator').innerText = st.slideId != null ? '目前投影片：編號 #' + st.slideId : '';
         renderScene(page, scene);
     }
 

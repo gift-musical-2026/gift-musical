@@ -17,6 +17,9 @@
         .active { display: block; }
         .wall-box { background: rgba(255,255,255,0.06); padding: 20px; border-radius: 15px; margin-top: 25px; text-align: left; height: 320px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.1); }
         ul { list-style: none; padding: 0; margin: 0; }
+        #wall-list { list-style: none; margin: 0; padding: 0; text-align: center; }
+        #wall-list li { display: inline-block; max-width: 100%; box-sizing: border-box; vertical-align: top; word-wrap: break-word; font-size: 20px; line-height: 1.35; margin: 5px 4px; padding: 8px 14px; background: rgba(255,215,0,0.08); border: 1px solid rgba(255,215,0,0.25); border-radius: 14px; color: #FFD700; }
+        #wall-list li.empty { background: none; border: none; color: #8892A6; }
         li { font-size: 24px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #FFD700; }
         .chart-box { width: 100%; margin-top: 30px; text-align: left; background: rgba(255,255,255,0.04); padding: 20px; border-radius: 15px; box-sizing: border-box; }
         .bar-container { margin: 16px 0; font-size: 20px; display: flex; align-items: center; }
@@ -40,6 +43,8 @@
         body.embed p { font-size: 2.6vw; margin: 0 0 1vh; }
         body.embed .wall-box { height: 62vh; margin-top: 2vh; padding: 2vh 2.5vw; }
         body.embed li { font-size: 3vw; padding: 1.4vh 0; }
+        body.embed #wall-list li { font-size: 2.4vw; padding: 0.9vh 1.4vw; margin: 0.8vh 0.6vw; }
+        body.embed #wall-list li.empty { font-size: 2.6vw; }
         body.embed .chart-box { margin-top: 2vh; padding: 2vh 2.5vw; }
         body.embed .bar-container { font-size: 2.8vw; margin: 2.2vh 0; }
         body.embed .bar-label { width: 15vw; }
@@ -70,7 +75,7 @@
             <div id="p-interactive1" class="page">
                 <h1>🎁 你還記得你人生第一個禮物嗎？</h1>
                 <p>台下觀眾即時回憶投射中：</p>
-                <div class="wall-box"><ul id="wall-list"><li>正期待聆聽全場觀眾心裡最初的感動...</li></ul></div>
+                <div class="wall-box"><ul id="wall-list"><li class="empty">正期待聆聽全場觀眾心裡最初的感動...</li></ul></div>
             </div>
 
             <div id="p-interactive2" class="page">
@@ -213,7 +218,7 @@
         const items = [];
         snap.forEach(child => { items.push(child.val().answer); });
         if (items.length === 0) {
-            list.innerHTML = "<li>正期待聆聽全場觀眾心裡最初的感動...</li>";
+            list.innerHTML = "<li class=\"empty\">正期待聆聽全場觀眾心裡最初的感動...</li>";
             return;
         }
         items.forEach(text => {

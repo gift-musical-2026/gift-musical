@@ -15,6 +15,8 @@
         #view { display: none; width: 100%; height: 100%; border: 0; }
         #change { position: fixed; top: 6px; right: 6px; padding: 4px 8px; font-size: 12px; color: #fff; background: rgba(0,0,0,0.5); border: 1px solid #555; border-radius: 6px; cursor: pointer; opacity: 0; transition: opacity 0.2s; }
         body:hover #change { opacity: 0.8; }
+        #status { margin-top: 10px; font-size: 11px; color: #667; }
+        #warn { display: none; position: fixed; left: 6px; bottom: 6px; right: 6px; padding: 6px 10px; font-size: 12px; color: #fff; background: rgba(216,0,50,0.9); border-radius: 6px; }
     </style>
 </head>
 <body>
@@ -24,26 +26,55 @@
         <button class="pick" data-q="q1">第一個禮物（回憶牆）</button>
         <button class="pick" data-q="q2">青春的追逐（投票長條圖）</button>
         <button class="pick" data-q="q3">新訊息（我願意／再想想）</button>
+        <div id="status">v1.1 · 載入中…</div>
     </div>
+    <div id="warn"></div>
     <iframe id="view" title="互動結果"></iframe>
     <button id="change" style="display:none">更換題目</button>
 
 <script>
     const KEY = 'giftEmbed';
+    const VERSION = 'v1.1';
     let inOffice = false;
+    let started = false;
 
-    function getSaved() {
-        if (inOffice) return Office.context.document.settings.get(KEY);
-        return localStorage.getItem(KEY);
+    function setStatus(t) { document.getElementById('status').textContent = VERSION + ' · ' + t; }
+    function warn(t) {
+        const w = document.getElementById('warn');
+        w.textContent = '⚠ ' + t;
+        w.style.display = 'block';
     }
 
+    function settingsObj() {
+        try { return inOffice && Office.context.document && Office.context.document.settings; }
+        catch (e) { return null; }
+    }
+
+    function getSaved() {
+        try {
+            const st = settingsObj();
+            if (st) return st.get(KEY);
+        } catch (e) { setStatus('讀取設定失敗：' + e.message); }
+        try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+
+    // 先顯示結果，再嘗試儲存；儲存失敗也不會卡住畫面，並把原因顯示出來
     function save(q) {
-        if (inOffice) {
-            // 設定存在這個增益集的實例裡（跟著投影片存在 .pptx 檔中）
-            Office.context.document.settings.set(KEY, q);
-            Office.context.document.settings.saveAsync();
+        const st = settingsObj();
+        if (st) {
+            try {
+                st.set(KEY, q);
+                st.saveAsync(r => {
+                    if (r && r.status === Office.AsyncResultStatus.Failed) {
+                        warn('題目沒有存進簡報：' + (r.error && r.error.message) + '（請存檔後重開確認）');
+                    }
+                });
+            } catch (e) {
+                warn('題目沒有存進簡報：' + e.message);
+            }
         } else {
-            localStorage.setItem(KEY, q);
+            if (inOffice) warn('無法存取簡報設定，重開簡報後可能需要重選題目');
+            try { localStorage.setItem(KEY, q); } catch (e) { /* 忽略 */ }
         }
     }
 
@@ -59,24 +90,34 @@
         document.getElementById('view').style.display = 'none';
         document.getElementById('view').src = 'about:blank';
         document.getElementById('change').style.display = 'none';
+        document.getElementById('warn').style.display = 'none';
         document.getElementById('picker').style.display = 'flex';
     }
 
     document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
-        save(b.dataset.q);
-        show(b.dataset.q);
+        const q = b.dataset.q;
+        show(q);
+        save(q);
     }));
     document.getElementById('change').addEventListener('click', showPicker);
 
-    function start() {
+    function start(note) {
+        if (started) return;
+        started = true;
+        setStatus(note);
         const q = getSaved();
         if (q === 'q1' || q === 'q2' || q === 'q3') show(q); else showPicker();
     }
 
     if (window.Office && Office.onReady) {
-        Office.onReady(info => { inOffice = !!info.host; start(); });
+        Office.onReady(info => {
+            inOffice = !!(info && info.host);
+            start(inOffice ? '已連線 ' + info.host : '不在 Office 中');
+        });
+        // Office 遲遲沒有回應時，也讓畫面可以操作
+        setTimeout(() => start('Office 沒有回應，暫時無法存進簡報'), 5000);
     } else {
-        start();
+        start('office.js 沒有載入');
     }
 </script>
 </body>

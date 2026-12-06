@@ -1,124 +1,331 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
+    <!-- 讓 Office 2013（IE 引擎）用最新的標準模式顯示，必須放在最前面 -->
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>禮物 互動結果</title>
     <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
     <style>
-        html, body { margin: 0; height: 100%; background: #050C1A; color: #F1F6F9; font-family: sans-serif; overflow: hidden; }
-        #picker { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
-        #picker h2 { color: #FFD700; margin: 0 0 6px; font-size: 22px; }
-        #picker p { margin: 0 0 8px; color: #AAB; font-size: 14px; }
-        .pick { width: 320px; max-width: 80%; padding: 14px; font-size: 17px; font-weight: bold; color: white; background: #2C3E50; border: 1px solid #FFD700; border-radius: 10px; cursor: pointer; }
+        html, body { margin: 0; padding: 0; height: 100%; background: #050C1A; color: #F1F6F9; font-family: "Microsoft JhengHei", "微軟正黑體", sans-serif; overflow: hidden; }
+
+        /* ---------- 選題畫面 ---------- */
+        #picker { padding-top: 8vh; text-align: center; }
+        #picker h2 { color: #FFD700; margin: 0 0 1vh; font-size: 22px; }
+        #picker p { margin: 0 0 2vh; color: #AAB; font-size: 14px; }
+        .pick { display: block; width: 320px; max-width: 80%; margin: 12px auto; padding: 14px; font-size: 17px; font-weight: bold; color: #fff; background: #2C3E50; border: 1px solid #FFD700; border-radius: 10px; cursor: pointer; font-family: inherit; }
         .pick:hover { background: #D80032; }
-        #view { display: none; width: 100%; height: 100%; border: 0; }
-        #change { position: fixed; top: 6px; right: 6px; padding: 4px 8px; font-size: 12px; color: #fff; background: rgba(0,0,0,0.5); border: 1px solid #555; border-radius: 6px; cursor: pointer; opacity: 0; transition: opacity 0.2s; }
-        body:hover #change { opacity: 0.8; }
         #status { margin-top: 10px; font-size: 11px; color: #667; }
-        #warn { display: none; position: fixed; left: 6px; bottom: 6px; right: 6px; padding: 6px 10px; font-size: 12px; color: #fff; background: rgba(216,0,50,0.9); border-radius: 6px; }
+
+        /* ---------- 結果畫面 ---------- */
+        #view { display: none; height: 100%; padding: 4vh 5vw; box-sizing: border-box; text-align: center; }
+        #title { color: #FFD700; font-size: 5.2vw; font-weight: bold; margin: 0 0 1.5vh; }
+        #subtitle { font-size: 2.6vw; color: #E1E5EA; margin: 0 0 2vh; }
+
+        .wall { height: 62vh; overflow: hidden; text-align: left; background: #111B2C; border: 1px solid #26324A; border-radius: 15px; padding: 1vh 2.5vw; box-sizing: border-box; }
+        .wall-item { font-size: 3vw; color: #FFD700; padding: 1.4vh 0; border-bottom: 1px solid #1E2A40; }
+        .wall-empty { font-size: 2.6vw; color: #8892A6; padding: 2vh 0; }
+
+        .chart { text-align: left; background: #0D1626; border-radius: 15px; padding: 2vh 2.5vw; }
+        .bar-row { margin: 2.2vh 0; font-size: 2.8vw; height: 5vh; line-height: 5vh; position: relative; }
+        .bar-label { position: absolute; left: 0; top: 0; width: 15vw; font-weight: bold; }
+        .bar-track { position: absolute; left: 16vw; right: 11vw; top: 0; height: 5vh; background: #1F2A3D; border-radius: 2.5vh; overflow: hidden; }
+        .bar-fill { height: 100%; width: 0; background: #E0103F; border-radius: 2.5vh; }
+        .bar-count { position: absolute; right: 0; top: 0; width: 10vw; text-align: right; font-weight: bold; color: #FFD700; }
+
+        .choices { margin-top: 4vh; }
+        .choice { display: inline-block; width: 38%; margin: 0 3%; padding: 4vh 2vw; background: #111B2C; border-radius: 15px; box-sizing: border-box; vertical-align: top; }
+        .choice-name { font-size: 3.4vw; }
+        .choice-num { font-size: 9vw; font-weight: bold; margin-top: 1vh; }
+
+        #change { display: none; position: fixed; top: 6px; right: 6px; padding: 4px 8px; font-size: 12px; color: #fff; background: #333; border: 1px solid #555; border-radius: 6px; cursor: pointer; opacity: 0; filter: alpha(opacity=0); }
+        body:hover #change { opacity: 0.8; filter: alpha(opacity=80); }
+        #warn { display: none; position: fixed; left: 6px; right: 6px; bottom: 6px; padding: 6px 10px; font-size: 12px; color: #fff; background: #C0002C; border-radius: 6px; }
     </style>
 </head>
 <body>
     <div id="picker">
         <h2>🎁 這一頁要顯示哪一題的結果？</h2>
-        <p>選好後會記在這份簡報裡，放映時自動即時更新</p>
-        <button class="pick" data-q="q1">第一個禮物（回憶牆）</button>
-        <button class="pick" data-q="q2">青春的追逐（投票長條圖）</button>
-        <button class="pick" data-q="q3">新訊息（我願意／再想想）</button>
-        <div id="status">v1.1 · 載入中…</div>
+        <p>選好後會記在這份簡報裡，放映時自動更新</p>
+        <button class="pick" type="button" onclick="pick('q1')">第一個禮物（回憶牆）</button>
+        <button class="pick" type="button" onclick="pick('q2')">青春的追逐（投票長條圖）</button>
+        <button class="pick" type="button" onclick="pick('q3')">新訊息（我願意／再想想）</button>
+        <div id="status">v2.0 · 載入中…</div>
     </div>
+
+    <div id="view">
+        <div id="title"></div>
+        <div id="subtitle"></div>
+        <div id="content"></div>
+    </div>
+
+    <button id="change" type="button" onclick="showPicker()">更換題目</button>
     <div id="warn"></div>
-    <iframe id="view" title="互動結果"></iframe>
-    <button id="change" style="display:none">更換題目</button>
 
 <script>
-    const KEY = 'giftEmbed';
-    const VERSION = 'v1.1';
-    let inOffice = false;
-    let started = false;
+/*
+ * 相容版（v2.0）：Office 2013 用的是 IE 引擎，所以這裡只用舊式 JavaScript（ES5），
+ * 不用 Firebase 函式庫，改成每 2 秒用一般網路請求向資料庫讀一次結果。
+ * 新版 Office 也能正常使用。
+ */
+var DB_URL = 'https://gift-a448f-default-rtdb.asia-southeast1.firebasedatabase.app';
+var ROOT = 'christmas2026';            // 要和 firebase-config.js 的 ROOT 一樣
+var KEY = 'giftEmbed';
+var VERSION = 'v2.0';
+var POLL_MS = 2000;
 
-    function setStatus(t) { document.getElementById('status').textContent = VERSION + ' · ' + t; }
-    function warn(t) {
-        const w = document.getElementById('warn');
-        w.textContent = '⚠ ' + t;
-        w.style.display = 'block';
-    }
+var QUESTIONS = {
+    q1: { title: '🎁 你還記得你人生第一個禮物嗎？', sub: '台下觀眾即時回憶投射中：' },
+    q2: { title: '🏃 你年輕時追逐的是什麼？', sub: '現場會眾即時數據統計面板：' },
+    q3: { title: '✉️ 你有一封新訊息，你願意接受嗎？', sub: '全場會眾內心深處的抉擇：' }
+};
+var Q2_OPTIONS = [
+    ['金錢', '💰 金錢'], ['娛樂', '🎮 娛樂'], ['課業', '📚 課業'], ['掌聲', '👏 掌聲'], ['其他', '❓ 其他']
+];
 
-    function settingsObj() {
-        try { return inOffice && Office.context.document && Office.context.document.settings; }
-        catch (e) { return null; }
-    }
+var inOffice = false;
+var started = false;
+var current = null;
+var timer = null;
+var lastText = null;
+var failCount = 0;
 
-    function getSaved() {
+function $(id) { return document.getElementById(id); }
+function setText(el, t) { el.innerHTML = ''; el.appendChild(document.createTextNode(t)); }
+function setStatus(t) { setText($('status'), VERSION + ' · ' + t); }
+function warn(t) { setText($('warn'), '⚠ ' + t); $('warn').style.display = 'block'; }
+function hideWarn() { $('warn').style.display = 'none'; }
+
+// ---------- 儲存選擇（存在簡報裡這個增益集的設定中） ----------
+function getSettings() {
+    try {
+        if (inOffice && Office.context && Office.context.document && Office.context.document.settings) {
+            return Office.context.document.settings;
+        }
+    } catch (e) { }
+    return null;
+}
+
+function getSaved() {
+    var st = getSettings();
+    try { if (st) return st.get(KEY); } catch (e) { setStatus('讀取設定失敗：' + e.message); }
+    try { return window.localStorage ? localStorage.getItem(KEY) : null; } catch (e2) { return null; }
+}
+
+function save(q) {
+    var st = getSettings();
+    if (st) {
         try {
-            const st = settingsObj();
-            if (st) return st.get(KEY);
-        } catch (e) { setStatus('讀取設定失敗：' + e.message); }
-        try { return localStorage.getItem(KEY); } catch (e) { return null; }
+            st.set(KEY, q);
+            st.saveAsync(function (r) {
+                if (r && r.status === Office.AsyncResultStatus.Failed) {
+                    warn('題目沒有存進簡報：' + (r.error ? r.error.message : '') + '（請存檔後重開確認）');
+                }
+            });
+        } catch (e) {
+            warn('題目沒有存進簡報：' + e.message);
+        }
+    } else {
+        if (inOffice) warn('無法存取簡報設定，重開簡報後可能需要重選題目');
+        try { if (window.localStorage) localStorage.setItem(KEY, q); } catch (e2) { }
     }
+}
 
-    // 先顯示結果，再嘗試儲存；儲存失敗也不會卡住畫面，並把原因顯示出來
-    function save(q) {
-        const st = settingsObj();
-        if (st) {
-            try {
-                st.set(KEY, q);
-                st.saveAsync(r => {
-                    if (r && r.status === Office.AsyncResultStatus.Failed) {
-                        warn('題目沒有存進簡報：' + (r.error && r.error.message) + '（請存檔後重開確認）');
-                    }
-                });
-            } catch (e) {
-                warn('題目沒有存進簡報：' + e.message);
+// ---------- 畫面切換 ----------
+function pick(q) {
+    show(q);      // 先顯示，再存；存檔出錯也不會卡住
+    save(q);
+}
+
+function show(q) {
+    if (!QUESTIONS[q]) return;
+    current = q;
+    lastText = null;
+    $('picker').style.display = 'none';
+    $('view').style.display = 'block';
+    $('change').style.display = 'block';
+    setText($('title'), QUESTIONS[q].title);
+    setText($('subtitle'), QUESTIONS[q].sub);
+    render(q, null);
+    stopPolling();
+    poll();
+}
+
+function showPicker() {
+    current = null;
+    stopPolling();
+    hideWarn();
+    $('view').style.display = 'none';
+    $('change').style.display = 'none';
+    $('picker').style.display = 'block';
+}
+
+// ---------- 讀取資料庫（每 2 秒一次） ----------
+function stopPolling() {
+    if (timer) { clearTimeout(timer); timer = null; }
+}
+
+function poll() {
+    var q = current;
+    if (!q) return;
+    var url = DB_URL + '/' + ROOT + '/answers/' + q + '.json?t=' + new Date().getTime();
+    request(url, function (ok, text) {
+        if (q !== current) return;            // 已經換題目了
+        if (ok) {
+            failCount = 0;
+            hideWarn();
+            if (text !== lastText) {
+                lastText = text;
+                var data = null;
+                try { data = JSON.parse(text); } catch (e) { data = null; }
+                render(q, data);
             }
         } else {
-            if (inOffice) warn('無法存取簡報設定，重開簡報後可能需要重選題目');
-            try { localStorage.setItem(KEY, q); } catch (e) { /* 忽略 */ }
+            failCount++;
+            if (failCount >= 3) warn('連不上資料庫，正在重試…（請確認這台電腦有網路）');
         }
+        timer = setTimeout(poll, POLL_MS);
+    });
+}
+
+function request(url, done) {
+    var finished = false;
+    function finish(ok, text) { if (!finished) { finished = true; done(ok, text); } }
+    try {
+        var xhr = new XMLHttpRequest();
+        if ('withCredentials' in xhr) {
+            xhr.open('GET', url, true);
+            xhr.timeout = 8000;
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4) finish(xhr.status === 200, xhr.responseText);
+            };
+            xhr.ontimeout = function () { finish(false, null); };
+            xhr.send();
+        } else if (window.XDomainRequest) {        // IE9 用
+            var xdr = new XDomainRequest();
+            xdr.timeout = 8000;
+            xdr.onload = function () { finish(true, xdr.responseText); };
+            xdr.onerror = function () { finish(false, null); };
+            xdr.ontimeout = function () { finish(false, null); };
+            xdr.onprogress = function () { };
+            xdr.open('GET', url);
+            xdr.send();
+        } else {
+            finish(false, null);
+        }
+    } catch (e) {
+        finish(false, null);
+    }
+}
+
+// ---------- 顯示結果 ----------
+function answersOf(data) {
+    var list = [];
+    if (!data || typeof data !== 'object') return list;
+    var keys = [];
+    for (var k in data) { if (data.hasOwnProperty(k)) keys.push(k); }
+    keys.sort();                                  // Firebase 的 key 依時間排序
+    for (var i = 0; i < keys.length; i++) {
+        var item = data[keys[i]];
+        if (item && typeof item.answer === 'string') list.push(item.answer);
+    }
+    return list;
+}
+
+function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.appendChild(document.createTextNode(text));
+    return e;
+}
+
+function render(q, data) {
+    var box = $('content');
+    box.innerHTML = '';
+    var answers = answersOf(data);
+    var i;
+
+    if (q === 'q1') {
+        var wall = el('div', 'wall');
+        if (answers.length === 0) {
+            wall.appendChild(el('div', 'wall-empty', '正期待聆聽全場觀眾心裡最初的感動...'));
+        } else {
+            for (i = 0; i < answers.length; i++) wall.appendChild(el('div', 'wall-item', '❤ ' + answers[i]));
+        }
+        box.appendChild(wall);
+        wall.scrollTop = wall.scrollHeight;       // 顯示最新的回答
     }
 
-    function show(q) {
-        document.getElementById('picker').style.display = 'none';
-        const view = document.getElementById('view');
-        view.src = '../screen.html?embed=' + encodeURIComponent(q);
-        view.style.display = 'block';
-        document.getElementById('change').style.display = 'block';
+    if (q === 'q2') {
+        var counts = {}, total = 0;
+        for (i = 0; i < Q2_OPTIONS.length; i++) counts[Q2_OPTIONS[i][0]] = 0;
+        for (i = 0; i < answers.length; i++) {
+            if (counts.hasOwnProperty(answers[i])) { counts[answers[i]]++; total++; }
+        }
+        var chart = el('div', 'chart');
+        for (i = 0; i < Q2_OPTIONS.length; i++) {
+            var name = Q2_OPTIONS[i][0];
+            var row = el('div', 'bar-row');
+            row.appendChild(el('div', 'bar-label', Q2_OPTIONS[i][1]));
+            var track = el('div', 'bar-track');
+            var fill = el('div', 'bar-fill');
+            fill.style.width = (total ? Math.round(counts[name] / total * 100) : 0) + '%';
+            track.appendChild(fill);
+            row.appendChild(track);
+            row.appendChild(el('div', 'bar-count', counts[name] + ' 票'));
+            chart.appendChild(row);
+        }
+        box.appendChild(chart);
     }
 
-    function showPicker() {
-        document.getElementById('view').style.display = 'none';
-        document.getElementById('view').src = 'about:blank';
-        document.getElementById('change').style.display = 'none';
-        document.getElementById('warn').style.display = 'none';
-        document.getElementById('picker').style.display = 'flex';
+    if (q === 'q3') {
+        var yes = 0, no = 0;
+        for (i = 0; i < answers.length; i++) {
+            if (answers[i] === '我願意') yes++;
+            if (answers[i] === '再想想') no++;
+        }
+        var wrap = el('div', 'choices');
+        var c1 = el('div', 'choice'); c1.style.borderBottom = '5px solid #2ECC71';
+        var n1 = el('div', 'choice-name', '🙋 我願意'); n1.style.color = '#2ECC71';
+        var v1 = el('div', 'choice-num', yes + ' 人'); v1.style.color = '#2ECC71';
+        c1.appendChild(n1); c1.appendChild(v1);
+        var c2 = el('div', 'choice'); c2.style.borderBottom = '5px solid #95A5A6';
+        var n2 = el('div', 'choice-name', '💭 再想想'); n2.style.color = '#95A5A6';
+        var v2 = el('div', 'choice-num', no + ' 人'); v2.style.color = '#95A5A6';
+        c2.appendChild(n2); c2.appendChild(v2);
+        wrap.appendChild(c1); wrap.appendChild(c2);
+        box.appendChild(wrap);
     }
+}
 
-    document.querySelectorAll('.pick').forEach(b => b.addEventListener('click', () => {
-        const q = b.dataset.q;
-        show(q);
-        save(q);
-    }));
-    document.getElementById('change').addEventListener('click', showPicker);
+// ---------- 啟動 ----------
+function start(note) {
+    if (started) return;
+    started = true;
+    setStatus(note);
+    var q = getSaved();
+    if (QUESTIONS[q]) show(q); else showPicker();
+}
 
-    function start(note) {
-        if (started) return;
-        started = true;
-        setStatus(note);
-        const q = getSaved();
-        if (q === 'q1' || q === 'q2' || q === 'q3') show(q); else showPicker();
-    }
-
-    if (window.Office && Office.onReady) {
-        Office.onReady(info => {
-            inOffice = !!(info && info.host);
-            start(inOffice ? '已連線 ' + info.host : '不在 Office 中');
-        });
-        // Office 遲遲沒有回應時，也讓畫面可以操作
-        setTimeout(() => start('Office 沒有回應，暫時無法存進簡報'), 5000);
-    } else {
-        start('office.js 沒有載入');
-    }
+if (window.Office) {
+    // Office.initialize 是 Office 2013 也支援的舊式啟動方式
+    Office.initialize = function () {
+        inOffice = true;
+        if (!started) {
+            start('已連線 Office');
+        } else {
+            // Office 比較慢才連上：重新讀一次簡報裡存的題目
+            setStatus('已連線 Office');
+            var q = getSaved();
+            if (QUESTIONS[q] && q !== current) show(q);
+        }
+    };
+}
+// Office 沒有回應（或不在 Office 裡）時，8 秒後也讓畫面可以操作
+setTimeout(function () {
+    start(window.Office ? 'Office 尚未連線，選擇可能不會存進簡報' : 'office.js 沒有載入');
+}, 8000);
 </script>
 </body>
 </html>

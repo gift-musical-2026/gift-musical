@@ -41,6 +41,7 @@
 
         #change { display: none; position: fixed; top: 6px; right: 6px; padding: 4px 8px; font-size: 12px; color: #fff; background: #333; border: 1px solid #555; border-radius: 6px; cursor: pointer; opacity: 0; filter: alpha(opacity=0); }
         body:hover #change { opacity: 0.8; filter: alpha(opacity=80); }
+        #beat { position: fixed; right: 8px; bottom: 4px; font-size: 10px; color: #4A5670; display: none; }
         #warn { display: none; position: fixed; left: 6px; right: 6px; bottom: 6px; padding: 6px 10px; font-size: 12px; color: #fff; background: #C0002C; border-radius: 6px; }
     </style>
 </head>
@@ -51,7 +52,7 @@
         <button class="pick" type="button" onclick="pick('q1')">第一個禮物（回憶牆）</button>
         <button class="pick" type="button" onclick="pick('q2')">青春的追逐（投票長條圖）</button>
         <button class="pick" type="button" onclick="pick('q3')">新訊息（我願意／再想想）</button>
-        <div id="status">v2.0 · 載入中…</div>
+        <div id="status">v2.1 · 載入中…</div>
     </div>
 
     <div id="view">
@@ -61,6 +62,7 @@
     </div>
 
     <button id="change" type="button" onclick="showPicker()">更換題目</button>
+    <div id="beat"></div>
     <div id="warn"></div>
 
 <script>
@@ -72,7 +74,7 @@
 var DB_URL = 'https://gift-a448f-default-rtdb.asia-southeast1.firebasedatabase.app';
 var ROOT = 'christmas2026';            // 要和 firebase-config.js 的 ROOT 一樣
 var KEY = 'giftEmbed';
-var VERSION = 'v2.0';
+var VERSION = 'v2.1';
 var POLL_MS = 2000;
 
 var QUESTIONS = {
@@ -90,6 +92,10 @@ var current = null;
 var timer = null;
 var lastText = null;
 var failCount = 0;
+var pollGen = 0;          // 每次重新開始讀取就換一個號碼，舊的回應直接丟掉
+var lastBeat = 0;         // 上一次讀取完成的時間（給看門狗用）
+var useJsonp = false;     // 一般請求一直失敗時，改用 <script> 方式讀取
+var jsonpSeq = 0;
 
 function $(id) { return document.getElementById(id); }
 function setText(el, t) { el.innerHTML = ''; el.appendChild(document.createTextNode(t)); }
@@ -148,8 +154,7 @@ function show(q) {
     setText($('title'), QUESTIONS[q].title);
     setText($('subtitle'), QUESTIONS[q].sub);
     render(q, null);
-    stopPolling();
-    poll();
+    startPolling();
 }
 
 function showPicker() {
@@ -158,23 +163,37 @@ function showPicker() {
     hideWarn();
     $('view').style.display = 'none';
     $('change').style.display = 'none';
+    $('beat').style.display = 'none';
     $('picker').style.display = 'block';
 }
 
 // ---------- 讀取資料庫（每 2 秒一次） ----------
+function now() { return new Date().getTime(); }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+
 function stopPolling() {
+    pollGen++;
     if (timer) { clearTimeout(timer); timer = null; }
 }
 
-function poll() {
+function startPolling() {
+    stopPolling();
+    lastBeat = now();
+    poll(pollGen);
+}
+
+function poll(gen) {
     var q = current;
-    if (!q) return;
-    var url = DB_URL + '/' + ROOT + '/answers/' + q + '.json?t=' + new Date().getTime();
-    request(url, function (ok, text) {
-        if (q !== current) return;            // 已經換題目了
+    if (!q || gen !== pollGen) return;
+    var url = DB_URL + '/' + ROOT + '/answers/' + q + '.json?t=' + now();
+    var get = useJsonp ? jsonp : request;
+    get(url, function (ok, text) {
+        if (gen !== pollGen || q !== current) return;   // 已經換題目或重新開始了
+        lastBeat = now();
         if (ok) {
             failCount = 0;
             hideWarn();
+            beat();
             if (text !== lastText) {
                 lastText = text;
                 var data = null;
@@ -183,20 +202,54 @@ function poll() {
             }
         } else {
             failCount++;
+            if (failCount >= 2) useJsonp = !useJsonp;    // 兩種讀取方式輪流試
             if (failCount >= 3) warn('連不上資料庫，正在重試…（請確認這台電腦有網路）');
         }
-        timer = setTimeout(poll, POLL_MS);
+        timer = setTimeout(function () { poll(gen); }, POLL_MS);
     });
+}
+
+// 右下角的小時間：每次成功讀到資料就更新。放映時如果這個時間停住不動，代表增益集被暫停了
+function beat() {
+    var d = new Date();
+    setText($('beat'), (useJsonp ? 'J ' : '') + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()));
+    $('beat').style.display = 'block';
+}
+
+// 看門狗：讀取卡住超過 10 秒（例如切換到放映時請求被中斷），就重新開始
+setInterval(function () {
+    if (current && now() - lastBeat > 10000) startPolling();
+}, 3000);
+
+// 備用讀取方式：用 <script> 載入（JSONP），不經過一般網路請求
+function jsonp(url, done) {
+    var name = 'giftCb' + (++jsonpSeq);
+    var head = document.getElementsByTagName('head')[0];
+    var s = document.createElement('script');
+    var finished = false;
+    function finish(ok, text) {
+        if (finished) return;
+        finished = true;
+        window[name] = function () { };            // 晚到的回應直接忽略
+        if (s.parentNode) s.parentNode.removeChild(s);
+        done(ok, text);
+    }
+    window[name] = function (data) { finish(true, JSON.stringify(data)); };
+    s.onerror = function () { finish(false, null); };
+    setTimeout(function () { finish(false, null); }, 8000);
+    s.src = url + '&callback=' + name;
+    head.appendChild(s);
 }
 
 function request(url, done) {
     var finished = false;
     function finish(ok, text) { if (!finished) { finished = true; done(ok, text); } }
+    setTimeout(function () { finish(false, null); }, 9000);   // 保險：9 秒內一定結束
     try {
         var xhr = new XMLHttpRequest();
         if ('withCredentials' in xhr) {
             xhr.open('GET', url, true);
-            xhr.timeout = 8000;
+            try { xhr.timeout = 8000; } catch (e0) { }
             xhr.onreadystatechange = function () {
                 if (xhr.readyState === 4) finish(xhr.status === 200, xhr.responseText);
             };

@@ -29,6 +29,12 @@
         .s-note { text-align: left; background: rgba(255,215,0,0.06); border-left: 3px solid #FFD700; padding: 18px 18px 14px; border-radius: 10px; }
         .s-note .s-title { font-size: 20px; }
         .s-text .s-line { font-size: 20px; }
+        /* 送出後的提示卡（不用 alert，LINE 等 App 內的瀏覽器有時會擋掉跳窗） */
+        #toast { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.96); width: 82%; max-width: 340px; box-sizing: border-box; padding: 24px 20px; border-radius: 18px; background: #13243D; border: 1px solid rgba(255,215,0,0.45); box-shadow: 0 10px 40px rgba(0,0,0,0.5); text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 50; }
+        #toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
+        #toast .t-main { font-size: 21px; font-weight: bold; color: #FFD700; }
+        #toast .t-sub { font-size: 15px; line-height: 1.6; color: #E1E5EA; margin-top: 10px; }
+        #toast.err .t-main { color: #FF6B6B; }
         .s-hint { font-size: 13px; color: rgba(241,246,249,0.55); margin-top: 18px; }
     </style>
 </head>
@@ -72,6 +78,8 @@
         <button class="main-btn btn-gray" onclick="submitQ3('再想想')">💭 再想想看</button>
     </div>
 </div>
+
+<div id="toast" onclick="this.classList.remove('show')"><div class="t-main"></div><div class="t-sub"></div></div>
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -160,29 +168,44 @@
         document.querySelectorAll('textarea').forEach(t => t.value = "");
     });
 
+    // ---------- 提示卡 ----------
+    const KEEP_OPEN = '整場都有互動，可以持續開著哦！\n請繼續享受精彩的表演 🎄';
+    let toastTimer = null;
+    function toast(main, sub = '', isErr = false) {
+        const t = document.getElementById('toast');
+        t.querySelector('.t-main').textContent = main;
+        const subEl = t.querySelector('.t-sub');
+        subEl.textContent = '';
+        sub.split('\n').forEach((line, i) => { if (i) subEl.appendChild(document.createElement('br')); subEl.appendChild(document.createTextNode(line)); });
+        t.classList.toggle('err', isErr);
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), isErr ? 3000 : 4500);
+    }
+
     function send(q, answer) {
         return push(ref(db, ROOT + '/answers/' + q), { answer, ts: serverTimestamp() });
     }
 
     window.submitQ1 = async function () {
         const val = document.getElementById('ans-1').value.trim();
-        if (!val) return alert('請先輸入回憶！');
-        if (val.length > 200) return alert('請精簡在 200 字以內喔！');
+        if (!val) return toast('請先輸入回憶喔！', '', true);
+        if (val.length > 200) return toast('請精簡在 200 字以內喔！', '', true);
         try {
             await send('q1', val);
-            alert('已傳送！');
             document.getElementById('ans-1').value = "";
-        } catch (e) { alert('傳送失敗，請檢查網路後再試一次'); }
+            toast('已傳上大螢幕 ✓', '謝謝你的分享！\n' + KEEP_OPEN);
+        } catch (e) { toast('傳送失敗', '請檢查網路後再試一次', true); }
     };
 
     window.submitQ2 = async function (choice) {
-        try { await send('q2', choice); alert('投票成功：' + choice); }
-        catch (e) { alert('傳送失敗，請檢查網路後再試一次'); }
+        try { await send('q2', choice); toast('投票成功：' + choice + ' ✓', KEEP_OPEN); }
+        catch (e) { toast('傳送失敗', '請檢查網路後再試一次', true); }
     };
 
     window.submitQ3 = async function (choice) {
-        try { await send('q3', choice); alert('回覆成功：' + choice); }
-        catch (e) { alert('傳送失敗，請檢查網路後再試一次'); }
+        try { await send('q3', choice); toast('回覆成功：' + choice + ' ✓', '謝謝你的回應！\n請繼續享受接下來的表演 🎄'); }
+        catch (e) { toast('傳送失敗', '請檢查網路後再試一次', true); }
     };
 </script>
 </body>

@@ -83,4 +83,5 @@ export const VIDEOS = {
   291: { name: "你是最珍貴的禮物", ms: 30094 },  // 第 78 頁（media42.mp4）
   334: { name: "你是最珍貴的禮物", ms: 30094 },  // 第 79 頁（media42.mp4）
   335: { name: "背景動畫", ms: 30117 },  // 第 80 頁（media43.mp4）
+  340: { name: "Welcome", ms: 58720 },  // 第 81 頁（media1.mp4）
 };

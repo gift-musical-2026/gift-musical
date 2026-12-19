@@ -46,7 +46,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { firebaseConfig, ROOT } from "./firebase-config.js";
-    import { VIDEOS } from "./videos.js";
+    // 每次打開都讀最新的影片長度表（避免瀏覽器用到舊的暫存）
+    const { VIDEOS } = await import("./videos.js?t=" + Date.now());
 
     // 倒數方式：翻頁同步程式翻頁時會寫入 changedAt（伺服器時間），
     // 這些劇情影片都是翻到該頁就自動播放，所以「剩下時間 = 影片長度 −（現在 − 翻頁時間）」。

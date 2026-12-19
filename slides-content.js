@@ -19,7 +19,7 @@
 // ============================================================
 export const SLIDES = {
   256: { type: "welcome" },  // 第 1 頁
-  257: { type: "info", title: "天父的孩子", lines: ["弦樂四重奏：賴彥蒼、張祐豪、林修竹、趙沐恩","獨唱：高瑞隆"] },  // 第 2 頁
+  257: { type: "info", title: "天父的孩子", lines: ["弦樂四重奏：賴彥蒼、張祐豪、林修竹、趙沐恩","獨唱：邱瑞隆"] },  // 第 2 頁
   258: { type: "lyrics", lines: ["永遠你是我的孩子","永遠不變我愛你","我差聖靈翩然降臨","如馴鴿平安落在你心"] },  // 第 3 頁
   293: { type: "text", lines: ["當你發出世界上的第一聲啼哭...","在創世之前，我就已經深深愛你。","你什麼都不用帶來，你的存在，就是我最期待的禮物。"] },  // 第 4 頁（內容來自備註）
   259: { type: "chapter", title: "純真的盼望" },  // 第 5 頁
@@ -52,7 +52,7 @@ export const SLIDES = {
   278: { type: "note", title: "天父的筆記", lines: ["在你還沒向世界證明自己之前，","你早就是被愛的奇蹟。","你是父母懷中揉碎星辰的寶貝，","是別人生命裡不期而遇的貴客。","你不用費力去抓禮物","因為，你本身就是最珍貴的禮物。"] },  // 第 32 頁
   277: { type: "chapter", title: "你就是禮物" },  // 第 33 頁
   303: { type: "text", lines: ["在爸媽眼裡，你是無可取代的寶貝，在別人的生命裡，你是最珍貴的貴客。","你的存在，就是這個世界的祝福。"] },  // 第 34 頁（內容來自備註）
-  279: { type: "info", title: "禮物", lines: ["曲世璿 王國陞 張咏懷"] },  // 第 35 頁
+  279: { type: "info", title: "禮物", lines: ["詞曲：林奇恩","曲世璿 王國陞 張咏懷"] },  // 第 35 頁
   280: { type: "lyrics", lines: ["記得嗎 小時候","曾夢想 去太空","好多的期待 不怕受傷害","想要快樂 很簡單"] },  // 第 36 頁
   305: { type: "lyrics", lines: ["記得嗎 小時候","玩具輕輕 在手中","微笑的燦爛 開心的片段 無憂無慮的自在"] },  // 第 37 頁
   306: { type: "lyrics", lines: ["時間不停的走","掌聲與追求","換不來真摯的笑容"] },  // 第 38 頁
@@ -68,30 +68,31 @@ export const SLIDES = {
   316: { type: "chapter", title: "永恆的禮物" },  // 第 48 頁
   317: { type: "text", lines: ["孩子，你在媽媽肚子裡的時候，我就已經深深愛著你了。","我在你的生命裡，預備了好多好多的禮物，就像你小時候一樣，拿到每個禮物，都會開心地大笑。","但漸漸的，你的笑容不見了……","你好努力、好拼命地去爭取自己想要的一切，可是孩子，你抓了這麼多，為什麼你一點都不開心呢？","外面的世界變了，你也累了..","但我的愛，不曾改變；我的祝福，也從不曾改變。","看看我為你創造的這一切，萬有光明真美好。","而你，就是這美好當中，我最珍貴的寶貝。"] },  // 第 49 頁（內容來自備註）
   281: { type: "info", title: "萬有光明真美好", lines: ["北門聖教會詩班"] },  // 第 50 頁
-  282: { type: "lyrics", lines: ["看美麗花朵開放 聽小鳥兒歌唱","神使花色艷芳香 使鳥生翼飛翔","宇宙萬物真美好 生命不論大小","充滿智慧與奇妙 全是父神所造"] },  // 第 51 頁
-  318: { type: "lyrics", lines: ["看遠處高聳青山 溪流環繞漣漪","日落和燦爛朝陽 發光照亮在天","宇宙萬物真美好 生命不論大小","充滿智慧與奇妙 全是父神所造"] },  // 第 52 頁
-  319: { type: "lyrics", lines: ["嚴冬寒風來吹襲 炎熱夏日高照","園中美麗的花朵 都是父神所造","宇宙萬物真美好 生命不論大小","充滿智慧與奇妙 全是父神所造"] },  // 第 53 頁
-  320: { type: "lyrics", lines: ["祂賜我眼能看見 賜我口去傳說","祂能力浩大無限 祂所造何其多","宇宙萬物真美好 生命不論大小","充滿智慧與奇妙 全是父神所造"] },  // 第 54 頁
-  321: { type: "note", title: "天父的筆記", lines: ["你一生都在期待禮物","你找了一輩子的包裹","可以不用再找了","因為在很久很久以前","我就已經把 『我自己』 當作禮物","放進了你的生命旅途"] },  // 第 55 頁
-  284: { type: "info", title: "安睡中的主", lines: ["北門聖教會詩班"] },  // 第 56 頁
-  285: { type: "lyrics", lines: ["Born upon this midnight clear,","sleeping Adonai","降生在寧靜夜裡 安睡中的主","Calm the waves, then calm my fears,","sleeping Adonai","平靜我風浪憂慮 安睡中的主"] },  // 第 57 頁
-  322: { type: "lyrics", lines: ["Mild you lay your glory by,","born that man no more may die","謙卑放下天尊榮 降世救人免沉淪","Maker of the earth and sky,","sleeping Adonai sleeping Adonai","天和地創造的主 安睡中的主 安睡中的主"] },  // 第 58 頁
-  323: { type: "lyrics", lines: ["Cast out sin and enterin,","sleeping Adonai","進入我心除罪污 安睡中的主","Cleanse the leoer,cleanse my sin,","sleeping Adonai","潔淨痲瘋除我罪 安睡中的主"] },  // 第 59 頁
-  324: { type: "lyrics", lines: ["Rule the world with truth and grace,","savior of this fallen race","藉真理恩治萬族 墮落世人的救主","In our hearts you'll find a place,","sleeping Adonai sleeping Adonai","在我心有祢居處 安睡中的主 安睡中的主"] },  // 第 60 頁
-  325: { type: "lyrics", lines: ["Halelujah Haleluja Haleluja Adonai","哈利路亞 哈利路亞 哈利路亞 我的主","At your manger, I will praise you, Adonai","在馬槽前我讚美祢 我的主 我的主"] },  // 第 61 頁
-  326: { type: "lyrics", lines: ["Crowned by light of Christmas star,","sleeping Adonai","聖誕星光為華冠 安睡中的主","Heal the lame then heal my heart,","sleeping Adonai","醫瘸腿治我心傷 安睡中的主"] },  // 第 62 頁
-  327: { type: "lyrics", lines: ["Hail the heaven born prince of peace,","hail the son of righteousness","頌讚天賜和平王 公義聖子當頌揚","All the earth will one day bless,","sleeping Adonai sleeping Adonai","有一日全地頌讚 安睡中的主 安睡中的主"] },  // 第 63 頁
-  329: { type: "lyrics", lines: ["Halelujah Haleluja Haleluja Adonai","哈利路亞 哈利路亞 哈利路亞 我的主","At your manger, I will praise you, Adonai","在馬槽前我讚美祢 我的主 我的主"] },  // 第 64 頁
-  328: { type: "lyrics", lines: ["So reat your head on borrowed hay,","sleeping Adonai","在乾草堆靜靜安歇 安睡中的主","Light the world then light my way,","sleeping Adonai sleeping Adonai","照我路光照世界 安睡中的主 安睡中的主"] },  // 第 65 頁
-  286: { type: "text", lines: ["這份降生的恩典，","今夜點亮了漫長的黑夜。","孩子，把重擔放下吧，","願這份不變的愛擁抱你，","今夜，是屬於你的平安夜。"] },  // 第 66 頁
-  287: { type: "info", title: "平安夜", lines: ["北門聖教會棒鐘"] },  // 第 67 頁
-  288: { type: "lyrics", lines: ["平安夜 聖善夜 萬暗中 光華射","照著聖母也照著聖嬰","多少慈祥也多少天真","靜享天賜安眠 靜享天賜安眠"] },  // 第 68 頁
-  333: { type: "text", lines: ["你願意接受","從天父而來的祝福與禮物嗎?"] },  // 第 69 頁
-  330: { type: "interactive", scene: "interactive3" },  // 第 70 頁
-  289: { type: "chapter", title: "回家吧! 天父的珍珠" },  // 第 71 頁
-  331: { type: "chapter", title: "回家吧! 天父的珍珠" },  // 第 72 頁（內容來自備註）
-  332: { type: "text", title: "分享", lines: ["慕聖牧師"] },  // 第 73 頁
-  291: { type: "info", title: "天父的孩子", lines: ["弦樂四重奏：賴彥蒼、張祐豪、林修竹、趙沐恩","合唱：北門聖教會詩班"] },  // 第 74 頁
-  334: { type: "lyrics", lines: ["永遠我是祢的孩子","永遠不變我愛祢","懇求聖靈翩然降臨","如馴鴿平安落在我心"] },  // 第 75 頁
-  335: { type: "chapter", title: "你就是最珍貴的禮物" },  // 第 76 頁
+  282: { type: "lyrics", lines: ["All things bright and beautiful,","All creatures great and small,","萬有光明真美好，造物無論大小，","All things wise and wonderful,","The Lord God made them all.","一切智慧和奇妙，都是天父所造。"] },  // 第 51 頁
+  336: { type: "lyrics", lines: ["Each little flow'r that opens,","Each little bird that sings,","朵朵盛開小花蕊，主賜美艷彩繪，","He made their glowing colours,","He made their tiny wings.","小鳥清歌聲嘹亮，主造雙翼飛翔。","All things bright and beautiful,","All creatures great and small,","萬有光明真美好，造物無論大小，","All things wise and wonderful,","The Lord God made them all.","一切智慧和奇妙，都是天父所造。"] },  // 第 52 頁
+  318: { type: "lyrics", lines: ["The purple-headed mountain,","The river running by,","遠處蒼鬱的山崗，河水伴隨流淌，","The sunset and the morning","That brightens up the sky;","朝日夕陽映光芒，滿天燦爛輝煌；"] },  // 第 53 頁
+  319: { type: "lyrics", lines: ["The cold wind in the winter,","The pleasant summer sun,","冬天寒風吹大地，夏日陽光絢麗，","The ripe fruits in the garden,","He made them every one.","園中果實已成熟，全出於主雙手。","All things bright and beautiful,","All creatures great and small,","萬有光明真美好，造物無論大小，","All things wise and wonderful,","The Lord God made them all.","一切智慧和奇妙，都是天父所造。"] },  // 第 54 頁
+  320: { type: "lyrics", lines: ["He gave us eyes to see them,","And lips that we might tell","主賜眼目觀四方，賜我嘴唇歌唱，","How great is God Almighty,","Who has made all things well.","全能上帝當傳揚，所造不同凡響。","All things bright and beautiful,","All creatures great and small,","萬有光明真美好，造物無論大小，","All things wise and wonderful,","The Lord God made them all.","一切智慧和奇妙，都是天父所造。"] },  // 第 55 頁
+  321: { type: "note", title: "天父的筆記", lines: ["你一生都在期待禮物","你找了一輩子的包裹","可以不用再找了","因為在很久很久以前","我就已經把 『我自己』 當作禮物","放進了你的生命旅途"] },  // 第 56 頁
+  284: { type: "info", title: "安睡中的主", lines: ["北門聖教會詩班"] },  // 第 57 頁
+  285: { type: "lyrics", lines: ["Born upon this midnight clear,","sleeping Adonai","降生在寧靜夜裡 安睡中的主","Calm the waves, then calm my fears,","sleeping Adonai","平靜我風浪憂慮 安睡中的主"] },  // 第 58 頁
+  322: { type: "lyrics", lines: ["Mild You lay Your glory by,","born that man no more may die","謙卑放下天尊榮 降世救人免沉淪","Maker of the earth and sky,","sleeping Adonai, sleeping Adonai","天和地創造的主 安睡中的主 安睡中的主"] },  // 第 59 頁
+  323: { type: "lyrics", lines: ["Cast out sin and enter in,","sleeping Adonai","進入我心除罪污 安睡中的主","Cleanse the leper, cleanse my sin,","sleeping Adonai","潔淨痲瘋除我罪 安睡中的主"] },  // 第 60 頁
+  324: { type: "lyrics", lines: ["Rule the world with truth and grace,","Savior of this fallen race","藉真理恩治萬族 墮落世人的救主","In our hearts You'll find a place,","sleeping Adonai, sleeping Adonai","在我心有祢居處 安睡中的主 安睡中的主"] },  // 第 61 頁
+  325: { type: "lyrics", lines: ["Hallelujah, hallelujah, hallelujah, Adonai","哈利路亞 哈利路亞 哈利路亞 我的主","At Your manger, I will praise You, Adonai","在馬槽前我讚美祢 我的主 我的主"] },  // 第 62 頁
+  326: { type: "lyrics", lines: ["Crowned by light of Christmas star,","sleeping Adonai","聖誕星光為華冠 安睡中的主","Heal the lame, then heal my heart,","sleeping Adonai","醫瘸腿治我心傷 安睡中的主"] },  // 第 63 頁
+  327: { type: "lyrics", lines: ["Hail the heaven born Prince of Peace,","hail the Son of Righteousness","頌讚天賜和平王 公義聖子當頌揚","All the earth will one day bless","sleeping Adonai, sleeping Adonai","有一日全地頌讚 安睡中的主 安睡中的主"] },  // 第 64 頁
+  329: { type: "lyrics", lines: ["Hallelujah, hallelujah, hallelujah, Adonai","哈利路亞 哈利路亞 哈利路亞 我的主","At Your manger, I will praise You, Adonai","在馬槽前我讚美祢 我的主 我的主"] },  // 第 65 頁
+  328: { type: "lyrics", lines: ["So rest Your head on borrowed hay,","sleeping Adonai","在乾草堆靜靜安歇 安睡中的主","Light the world then light my way,","sleeping Adonai, sleeping Adonai","照我路光照世界 安睡中的主 安睡中的主"] },  // 第 66 頁
+  286: { type: "text", lines: ["這份降生的恩典，","今夜點亮了漫長的黑夜。","孩子，把重擔放下吧，","願這份不變的愛擁抱你，","今夜，是屬於你的平安夜。"] },  // 第 67 頁
+  287: { type: "info", title: "平安夜", lines: ["北門聖教會棒鐘","編曲：曾筱雯老師"] },  // 第 68 頁
+  288: { type: "lyrics", lines: ["平安夜 聖善夜 萬暗中 光華射","照著聖母也照著聖嬰","多少慈祥也多少天真","靜享天賜安眠 靜享天賜安眠"] },  // 第 69 頁
+  333: { type: "text", lines: ["你願意接受","從天父而來的祝福與禮物嗎?"] },  // 第 70 頁
+  330: { type: "interactive", scene: "interactive3" },  // 第 71 頁
+  289: { type: "chapter", title: "回家吧! 天父的珍珠" },  // 第 72 頁
+  331: { type: "chapter", title: "回家吧! 天父的珍珠" },  // 第 73 頁（內容來自備註）
+  332: { type: "text", title: "分享", lines: ["慕聖牧師"] },  // 第 74 頁
+  291: { type: "info", title: "天父的孩子", lines: ["弦樂四重奏：賴彥蒼、張祐豪、林修竹、趙沐恩","合唱：北門聖教會詩班"] },  // 第 75 頁
+  334: { type: "lyrics", lines: ["永遠我是祢的孩子","永遠不變我愛祢","懇求聖靈翩然降臨","如馴鴿平安落在我心"] },  // 第 76 頁
+  335: { type: "chapter", title: "你就是最珍貴的禮物" },  // 第 77 頁
 };

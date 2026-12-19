@@ -62,7 +62,7 @@
         if (v.none) {
             body.className = 'none';
             $('state').textContent = '';
-            $('remain').textContent = '這頁沒有影片'; $('total').textContent = ''; $('fill').style.width = '0';
+            $('remain').textContent = '這頁沒有影片'; $('total').textContent = v.diag ? '（' + v.diag + '）' : ''; $('fill').style.width = '0';
             return;
         }
         const now = Date.now() + offset;

@@ -2,6 +2,7 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🎄 聖誕音樂劇 - 投影控制端 🎄</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
@@ -35,6 +36,39 @@
         .ctrl-btn { background: #2C3E50; color: white; border: none; padding: 10px 15px; margin: 0 8px; font-size: 14px; font-weight: bold; border-radius: 5px; cursor: pointer; }
         .ctrl-btn:hover { background: #34495E; }
         .ctrl-btn-active { background: #D80032 !important; }
+        .ctrl-reset { background: #E74C3C; }
+        .ctrl-reset:hover { background: #C0392B; }
+        .ctrl-reset.armed { background: #FFC107 !important; color: #111; }
+        #ctrl-msg { font-size: 13px; margin-left: 10px; color: #2ECC71; min-width: 1em; }
+        #ctrl-msg.err { color: #FF6B6B; }
+        .ctrl-label { font-size: 12px; color: #888; margin-right: 15px; }
+
+        /* ---------- 手機、平板、窄視窗：上下排列，控制按鈕放大、固定在下方 ---------- */
+        @media (max-width: 900px) {
+            body:not(.embed) { flex-direction: column; height: auto; min-height: 100vh; overflow: auto; padding-bottom: 200px; box-sizing: border-box; }
+            body:not(.embed) .content-area { order: 1; width: 100%; margin: 0; padding: 18px 16px 16px; display: block; }
+            body:not(.embed) .qr-sidebar { order: 2; width: 100%; border-right: none; border-top: 2px solid #FFD700; padding: 16px; }
+            body:not(.embed) #qrcode img, body:not(.embed) #qrcode canvas { width: 140px !important; height: 140px !important; }
+            body:not(.embed) .qr-hint { font-size: 16px; margin-top: 12px; }
+            body:not(.embed) h1 { font-size: 24px; margin: 0 0 10px; }
+            body:not(.embed) p { font-size: 16px; margin: 0 0 8px; }
+            body:not(.embed) .wall-box { height: 45vh; padding: 10px; margin-top: 12px; }
+            body:not(.embed) #wall-list li { font-size: 16px; padding: 6px 10px; margin: 4px 3px; }
+            body:not(.embed) .chart-box { margin-top: 12px; padding: 12px; }
+            body:not(.embed) .bar-container { font-size: 16px; margin: 12px 0; }
+            body:not(.embed) .bar-label { width: 78px; }
+            body:not(.embed) .bar-wrapper { height: 22px; margin: 0 10px; }
+            body:not(.embed) .bar-count { width: 48px; }
+            body:not(.embed) .choice-box { margin-top: 16px; }
+            body:not(.embed) .choice-card { padding: 16px 8px; width: 45%; }
+            body:not(.embed) .count-num { font-size: 40px; }
+            body:not(.embed) .control-bar { order: 3; position: fixed; height: auto; flex-wrap: wrap; justify-content: flex-start; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); gap: 6px; z-index: 10; }
+            body:not(.embed) .ctrl-label { display: none; }
+            body:not(.embed) #slide-indicator { width: 100%; margin: 0 0 2px 4px; }
+            body:not(.embed) .ctrl-btn { margin: 0; padding: 12px 6px; font-size: 15px; flex: 1 1 30%; }
+            body:not(.embed) .ctrl-reset { flex: 1 1 100%; }
+            body:not(.embed) #ctrl-msg { width: 100%; margin: 2px 0 0 4px; }
+        }
 
         /* ---------- 嵌入投影片模式：screen.html?embed=q1 / q2 / q3 ---------- */
         body.embed .qr-sidebar, body.embed .control-bar { display: none; }
@@ -104,14 +138,15 @@
     </div>
 
     <div class="control-bar">
-        <span style="font-size:12px; color:#888; margin-right:15px;">控制面板(或按鍵盤數字鍵)：</span>
+        <span class="ctrl-label">控制面板(或按鍵盤數字鍵)：</span>
         <button id="btn-ctrl-auto" class="ctrl-btn ctrl-btn-active" onclick="switchScene('auto')">0.跟隨簡報</button>
         <span id="slide-indicator" style="font-size:12px; color:#888; margin-right:10px;"></span>
         <button id="btn-ctrl-welcome" class="ctrl-btn" onclick="switchScene('welcome')">1.歡迎頁</button>
         <button id="btn-ctrl-interactive1" class="ctrl-btn" onclick="switchScene('interactive1')">2.禮物打字題</button>
         <button id="btn-ctrl-interactive2" class="ctrl-btn" onclick="switchScene('interactive2')">3.追逐投票題</button>
         <button id="btn-ctrl-interactive3" class="ctrl-btn" onclick="switchScene('interactive3')">4.新訊息抉擇</button>
-        <button class="ctrl-btn" onclick="resetAllData()" style="background:#E74C3C;">♻️ 重置數據(R)</button>
+        <button id="btn-reset" class="ctrl-btn ctrl-reset" onclick="resetAllData()">♻️ 重置數據(R)</button>
+        <span id="ctrl-msg"></span>
     </div>
 
 <script type="module">
@@ -193,10 +228,39 @@
     }
 
     // ---------- 重置 ----------
-    function resetAllData() {
-        if (!confirm('確定要清空所有觀眾的回答與投票嗎？')) return;
-        remove(ref(db, ROOT + '/answers'));
-        set(ref(db, ROOT + '/state/resetAt'), serverTimestamp());
+    // 不用 confirm() 跳窗（LINE 等 App 內的瀏覽器常會擋掉，按了就像沒反應），
+    // 改成按鈕本身確認：第一次按會變黃色「再按一次確認清空」，3 秒內再按一次才清空。
+    let resetArmed = null;
+    function showMsg(text, isErr) {
+        const m = document.getElementById('ctrl-msg');
+        m.textContent = text;
+        m.className = isErr ? 'err' : '';
+        clearTimeout(showMsg.t);
+        if (!isErr) showMsg.t = setTimeout(() => { m.textContent = ''; }, 4000);
+    }
+    function disarm() {
+        const b = document.getElementById('btn-reset');
+        clearTimeout(resetArmed); resetArmed = null;
+        b.classList.remove('armed'); b.textContent = '♻️ 重置數據(R)';
+    }
+    async function resetAllData() {
+        const b = document.getElementById('btn-reset');
+        if (!resetArmed) {
+            b.classList.add('armed'); b.textContent = '⚠️ 再按一次確認清空所有回答';
+            resetArmed = setTimeout(disarm, 3000);
+            return;
+        }
+        disarm();
+        b.disabled = true; showMsg('清空中…');
+        try {
+            await remove(ref(db, ROOT + '/answers'));
+            await set(ref(db, ROOT + '/state/resetAt'), serverTimestamp());
+            showMsg('已清空 ✓');
+        } catch (e) {
+            showMsg('清空失敗：' + (e && e.message ? e.message : e), true);
+        } finally {
+            b.disabled = false;
+        }
     }
 
     window.switchScene = switchScene;
